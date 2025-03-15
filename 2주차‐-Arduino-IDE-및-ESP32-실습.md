@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>IDE (Integrated Development Environment, 통합 개발 환경)</h1>
+<!--StartFragment--><html><head></head><body><h1>IDE</h1>
 <h2>1. IDE란?</h2>
 <p>IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어 개발을 효율적으로 할 수 있도록 다양한 도구를 통합한 프로그램이다.</p>
 <h3>IDE의 주요 기능</h3>
