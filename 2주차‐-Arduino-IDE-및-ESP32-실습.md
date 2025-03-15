@@ -91,7 +91,9 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 
 1. **Arduino IDE 2.0 다운로드 및 설치**
    - [Arduino 공식 사이트에서 다운로드](https://www.arduino.cc/en/software) 후 설치 진행
-   - 기본 설정으로 설치 완료
+   - 기본 설정으로 설치
+
+![image](https://github.com/user-attachments/assets/d8610870-90b2-4091-a91b-3ba33857f20d)
 
 2. **ESP32 보드 설정**
    - 아두이노 실행 후 **File > Preferences**  
@@ -99,20 +101,31 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
      ```
      https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
      ```
+![image](https://github.com/user-attachments/assets/1c1bcaff-226d-4f98-a1c7-1021ee02ef6a)
+
    - 보드 매니저에서 'esp32 by Espressif Systems' 설치  
-   - 장치 관리자에서 포트 확인 및 설정
+
+![image](https://github.com/user-attachments/assets/4f28cffb-8db8-4971-933e-95b353a57fa3)
+
+   - **상단 툴바에서 "보드 및 포트 선택" 클릭**
+   - **"DOIT ESP32 DEVKIT V1"** 선택 (기본 ESP32 개발보드)
+
+![image](https://github.com/user-attachments/assets/87ba1182-e9eb-4776-828a-6abe0ddb9e44)
 
 
 3. **CP210x USB to UART 드라이버 설치**  
-   - ESP32 보드가 정상적으로 인식되지 않을 경우, 드라이버 설치 필요  
    - [Silicon Labs 공식 사이트](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)에서 CP210x 드라이버 다운로드  
    - 운영체제에 맞는 버전 선택 후 설치 진행  
-   - 설치 후 장치 관리자에서 **포트(COM & LPT)** 항목에 **"Silicon Labs CP210x USB to UART Bridge"**가 나타나는지 확인  
+
 ![image](https://github.com/user-attachments/assets/bcf335c0-5ec8-4e9e-99d7-64df2d04688e)
+
+   - 설치 후 장치 관리자에서 **포트(COM & LPT)** 항목에 **"Silicon Labs CP210x USB to UART Bridge"**가 나타나는지 확인  
 
 4. **Blink 예제 실행**
    - `파일 > 예제 > 01.Basics > Blink` 선택  
    - ESP32 보드에 업로드 후 실행
+
+![image](https://github.com/user-attachments/assets/13239d55-baf8-424c-8e5c-fa724fbf2be5)
 
 ## 3. 실습 중 발생한 문제 및 해결 과정
 
@@ -121,15 +134,24 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 - 개인 노트북에 ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패
 - 다른 포트로 변경 시도했으나 여전히 인식되지 않음
 - 숨겨진 장치 및 기타 장치에서도 확인되지 않음
+
 ![image](https://github.com/user-attachments/assets/26ea8b2e-dfa5-445e-8875-7a5e969720bc)
+
 - 아두이노 및 드라이버 삭제 후 모든 설치 과정 재시도, 실패
 - 드라이버 다른 버전 설치 시도, 실패
+
+![image](https://github.com/user-attachments/assets/251b960e-cec2-48ad-83f8-4014e86815b2)
+
 - 학교 공용 컴퓨터로 이동하여 같은 과정 반복, 실패
 - 개인 데스크톱 컴퓨터로 이동하여 같은 과정 반복, 실패
+
 ![image](https://github.com/user-attachments/assets/a22757b9-0627-45cf-bfa2-bda5ade340c3)
 
 - 케이블 교체 및 C타입 포트 사용 시도, 실패
 - 보드 불량 가능성이 높다고 판단
+
+![KakaoTalk_20250315_165626367](https://github.com/user-attachments/assets/de4a5669-a42a-4f22-b330-7a72fe7c7aff)
+
 
 **3월 13일**
 - 실습에 성공했던 공용 컴퓨터 두 대에서 추가 시도했으나 인식 실패
