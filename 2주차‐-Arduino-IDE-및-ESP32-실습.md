@@ -111,6 +111,7 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 ### 1) 포트 인식 실패 문제
 **3월 12일**
 - 개인 노트북에 ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패
+![image](https://github.com/user-attachments/assets/26ea8b2e-dfa5-445e-8875-7a5e969720bc)
 
 
 - 다른 포트로 변경 시도했으나 여전히 인식되지 않음
