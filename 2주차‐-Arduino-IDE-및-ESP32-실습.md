@@ -3,7 +3,7 @@
 <!--StartFragment--><html><head></head><body><h1>IDE</h1>
 <h2>1. IDE란?</h2>
 <p>IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어 개발을 효율적으로 할 수 있도록 다양한 도구를 통합한 프로그램이다.</p>
-<img src=https://github.com/user-attachments/assets/48ed75d7-3935-4af3-8b0f-edc2b093d23b">
+<img src="https://ctf-cci-com.imgix.net/6xveqlnVeoYOOYv6uNFgxp/217367d036f52cae5e5caea2f015adef/ide-overview.ong.png?ixlib=rb-3.2.1&w=2000&auto=format&fit=max&q=60">
 
 <h3>IDE의 주요 기능</h3>
 <ul>
@@ -50,6 +50,7 @@
 <h1>아두이노</h1>
 <h2>1. 아두이노란?</h2>
 <p>아두이노(Arduino)는 오픈소스 하드웨어 및 소프트웨어 플랫폼으로, 전자 회로를 쉽게 개발하고 프로그래밍할 수 있도록 설계된 마이크로컨트롤러 보드이다. 초보자부터 전문가까지 다양한 프로젝트에 활용된다.</p>
+<img src="https://images.squarespace-cdn.com/content/v1/5f4fc1d00dea6b17b03f63ad/1613610070709-1IF1A6I1W246K9U3NB1P/Screen+Shot+2021-02-17+at+18.00.37.png">
 <h3>아두이노의 특징</h3>
 <ul>
 <li><strong>오픈소스 하드웨어</strong>: 누구나 설계를 참고하고 수정 가능</li>
@@ -119,6 +120,8 @@
 <p><strong>3월 12일</strong></p>
 <ul>
 <li>개인 노트북에 ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패</li>
+![image](https://github.com/user-attachments/assets/b83929e5-52dd-49fc-8f07-dd3dbebfa4ea)
+
 <li>다른 포트로 변경 시도했으나 여전히 인식되지 않음</li>
 <li>숨겨진 장치 및 기타 장치에서도 확인되지 않음</li>
 <li>아두이노 및 드라이버 삭제 후 모든 설치 과정 재시도, 실패</li>
