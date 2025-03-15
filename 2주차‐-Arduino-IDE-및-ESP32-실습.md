@@ -84,15 +84,14 @@
 <ul>
 <li><strong>주제</strong>: Arduino IDE 2.0 설치 및 ESP32 개발환경 설정</li>
 <li><strong>목표</strong>: Arduino IDE 설치, ESP32 보드 설정 및 기본 프로그램(Blink) 업로드</li>
-<li><strong>학습 시간</strong>: 150분</li>
-<li><strong>필요 준비물</strong>: 컴퓨터, ESP32 보드, USB 케이블</li>
+<li><strong>준비물</strong>: 컴퓨터, ESP32 보드, USB 케이블</li>
 </ul>
 <h2>2. 실습 과정</h2>
 <ol>
 <li>
 <p><strong>Arduino IDE 2.0 다운로드 및 설치</strong></p>
 <ul>
-<li>Arduino 공식 사이트에서 다운로드 후 설치 진행</li>
+<li>Arduino 공식 사이트에서 <a href="https://www.arduino.cc/en/software">다운로드</a> 후 설치 진행</li>
 <li>기본 설정으로 설치 완료</li>
 </ul>
 </li>
