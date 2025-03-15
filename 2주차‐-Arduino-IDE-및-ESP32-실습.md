@@ -119,6 +119,8 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 - 아두이노 및 드라이버 삭제 후 모든 설치 과정 재시도, 실패
 - 학교 공용 컴퓨터로 이동하여 같은 과정 반복, 실패
 - 개인 데스크톱 컴퓨터로 이동하여 같은 과정 반복, 실패
+![image](https://github.com/user-attachments/assets/a22757b9-0627-45cf-bfa2-bda5ade340c3)
+
 - 케이블 교체 및 C타입 포트 사용 시도, 실패
 - 보드 불량 가능성이 높다고 판단
 
