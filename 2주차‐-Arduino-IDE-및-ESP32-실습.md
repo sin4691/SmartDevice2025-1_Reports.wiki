@@ -3,6 +3,8 @@
 <!--StartFragment--><html><head></head><body><h1>IDE</h1>
 <h2>1. IDE란?</h2>
 <p>IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어 개발을 효율적으로 할 수 있도록 다양한 도구를 통합한 프로그램이다.</p>
+<img src=https://github.com/user-attachments/assets/48ed75d7-3935-4af3-8b0f-edc2b093d23b">
+
 <h3>IDE의 주요 기능</h3>
 <ul>
 <li><strong>코드 편집기 (Code Editor)</strong>: 코드 작성 및 자동 완성, 구문 강조 기능 제공</li>
@@ -98,7 +100,8 @@
 <li>
 <p><strong>ESP32 보드 설정</strong></p>
 <ul>
-<li>환경 설정에서 ESP32 보드 URL 추가</li>
+<li> 아두이노 실행, File -> Preferences </li>
+<li> 추가보드 관리자에 URL 추가  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</li>
 <li>보드 매니저에서 'esp32 by Espressif Systems' 설치</li>
 <li>장치 관리자에서 포트 확인 및 설정</li>
 </ul>
@@ -115,19 +118,21 @@
 <h3>1) 포트 인식 실패 문제</h3>
 <p><strong>3월 12일</strong></p>
 <ul>
-<li>ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패</li>
+<li>개인 노트북에 ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패</li>
 <li>다른 포트로 변경 시도했으나 여전히 인식되지 않음</li>
 <li>숨겨진 장치 및 기타 장치에서도 확인되지 않음</li>
-<li>개인 노트북에서 모든 설치 과정 재시도했지만 실패</li>
-<li>학교 공용 컴퓨터로 이동하여 같은 과정 반복, 그러나 실패</li>
-<li>케이블 교체 및 C타입 포트 사용 시도했지만 여전히 실패</li>
+<li>아두이노 및 드라이버 삭제 후 모든 설치 과정 재시도, 실패</li>
+<li>학교 공용 컴퓨터로 이동하여 같은 과정 반복, 실패</li>
+<li>개인 데스크톱 컴퓨터로 이동하여 같은 과정 반복, 실패</li>
+<li>케이블 교체 및 C타입 포트 사용 시도, 실패</li>
+<li>보드 불량 가능성이 높다고 판단</li>
+<li>성공한 컴퓨터와 보드를 하나씩 바꿔가며 테스트 진행 예정</li>
 </ul>
 <p><strong>3월 13일</strong></p>
 <ul>
-<li>공용 컴퓨터 두 대에서 추가 시도했으나 인식 실패</li>
-<li>보드 불량 가능성이 높다고 판단</li>
-<li>성공한 컴퓨터와 보드를 하나씩 바꿔가며 테스트 진행 예정</li>
-<li>최종적으로 보드 교체를 결정</li>
+<li>실습에 성공했던 공용 컴퓨터 두 대에서 추가 시도했으나 인식 실패</li>
+<li>보드 불량 가능성이 더 높아짐</li>
+<li>ESP보드 교체 예정</li>
 </ul>
 <p>✅ <strong>결론</strong>: ESP32 보드 불량 가능성이 높으며, 새로운 보드로 교체 후 다시 실습 예정</p></body></html><!--EndFragment-->
 </body>
