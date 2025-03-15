@@ -102,7 +102,15 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
    - 보드 매니저에서 'esp32 by Espressif Systems' 설치  
    - 장치 관리자에서 포트 확인 및 설정
 
-3. **Blink 예제 실행**
+
+3. **CP210x USB to UART 드라이버 설치**  
+   - ESP32 보드가 정상적으로 인식되지 않을 경우, 드라이버 설치 필요  
+   - [Silicon Labs 공식 사이트](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)에서 CP210x 드라이버 다운로드  
+   - 운영체제에 맞는 버전 선택 후 설치 진행  
+   - 설치 후 장치 관리자에서 **포트(COM & LPT)** 항목에 **"Silicon Labs CP210x USB to UART Bridge"**가 나타나는지 확인  
+![image](https://github.com/user-attachments/assets/bcf335c0-5ec8-4e9e-99d7-64df2d04688e)
+
+4. **Blink 예제 실행**
    - `파일 > 예제 > 01.Basics > Blink` 선택  
    - ESP32 보드에 업로드 후 실행
 
@@ -111,12 +119,11 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 ### 1) 포트 인식 실패 문제
 **3월 12일**
 - 개인 노트북에 ESP32 보드 연결 후, 장치 관리자에서 포트 확인 실패
-![image](https://github.com/user-attachments/assets/26ea8b2e-dfa5-445e-8875-7a5e969720bc)
-
-
 - 다른 포트로 변경 시도했으나 여전히 인식되지 않음
 - 숨겨진 장치 및 기타 장치에서도 확인되지 않음
+![image](https://github.com/user-attachments/assets/26ea8b2e-dfa5-445e-8875-7a5e969720bc)
 - 아두이노 및 드라이버 삭제 후 모든 설치 과정 재시도, 실패
+- 드라이버 다른 버전 설치 시도, 실패
 - 학교 공용 컴퓨터로 이동하여 같은 과정 반복, 실패
 - 개인 데스크톱 컴퓨터로 이동하여 같은 과정 반복, 실패
 ![image](https://github.com/user-attachments/assets/a22757b9-0627-45cf-bfa2-bda5ade340c3)
