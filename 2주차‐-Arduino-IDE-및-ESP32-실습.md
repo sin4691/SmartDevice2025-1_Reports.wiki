@@ -107,7 +107,7 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 
 ![image](https://github.com/user-attachments/assets/4f28cffb-8db8-4971-933e-95b353a57fa3)
 
-   - **상단 툴바에서 "보드 및 포트 선택" 클릭**
+   - **상단 툴바에서 "보드 선택" 클릭**
    - **"DOIT ESP32 DEVKIT V1"** 선택 (기본 ESP32 개발보드)
 
 ![image](https://github.com/user-attachments/assets/87ba1182-e9eb-4776-828a-6abe0ddb9e44)
