@@ -150,7 +150,7 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 - 케이블 교체 및 C타입 포트 사용 시도, 실패
 - 보드 불량 가능성이 높다고 판단
 
-![케이블 수정](https://github.com/user-attachments/assets/4ba561e9-a2a3-40b6-b495-5ab3bf28a6cd)
+![케이블 수정](https://github.com/user-attachments/assets/10abd26f-bd18-43f2-a7a3-1f33299fb63d)
 
 
 **3월 13일**
