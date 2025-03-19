@@ -1,1 +1,1 @@
-Welcome to the SmartDevice2025-1_Reports wiki!
+[[1주차‐ IoT 및 스마트 디바이스]]
