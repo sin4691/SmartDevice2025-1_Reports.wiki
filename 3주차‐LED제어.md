@@ -87,6 +87,8 @@ ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습을 진행�
   - S(신호): D4
   - VCC(전원): 3.3V
   - GND(접지): GND
+![image](https://github.com/user-attachments/assets/493d474a-173d-4493-b2bf-bd2a5d700e92)
+
 
 🔹 **코드 작성**
 ```cpp
@@ -103,6 +105,10 @@ void loop() {
   delay(1000);
 }
 ```
+🔹 **실습 영상**
+https://github.com/user-attachments/assets/89b97899-6b6c-48bb-a06a-cce9ca012d20
+
+
 
 ## 2. 디지털 입력 (버튼 제어)
 🔹 **실습 목표**
@@ -117,6 +123,8 @@ void loop() {
   - S: D33
   - VCC: 3.3V
   - GND: GND
+![image](https://github.com/user-attachments/assets/d952a55f-f5b8-4e2d-8dcc-d749d6e18e3a)
+
 
 🔹 **코드 작성 (버튼을 누를 때 LED가 켜지는 코드)**
 ```cpp
@@ -134,6 +142,11 @@ void loop() {
   digitalWrite(ledPin, buttonState);
 }
 ```
+🔹 **실습 영상**
+
+https://github.com/user-attachments/assets/c1bcddb5-3461-426c-adb4-ce2a165ab6ba
+
+
 
 🔹 **코드 작성 (버튼을 누르지 않을 때 LED가 켜지고, 누르면 꺼지는 코드)**
 ```cpp
@@ -152,14 +165,8 @@ void loop() {
 }
 ```
 
-## 3. 실험 결과
-1. **LED 제어 실습**: 코드 실행 시 1초 간격으로 LED가 점멸하는 것을 확인함.
-2. **버튼 제어 실습**: 
-   - 버튼을 누르면 LED가 켜지고, 떼면 꺼지는 동작이 정상적으로 실행됨.
-   - 반대로 동작하도록 설정한 코드에서도 버튼을 누르지 않을 때 LED가 켜지고, 누르면 꺼지는 것을 확인함.
-
 🔹 **실습 영상**
-실습 진행 과정을 담은 동영상을 첨부하여 실습 결과를 확인할 수 있도록 함.
+https://github.com/user-attachments/assets/f6532ca4-ce85-4002-a28f-d84aac7f40cd
 
 
 
