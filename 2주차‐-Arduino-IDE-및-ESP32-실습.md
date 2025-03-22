@@ -159,3 +159,42 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 - ESP보드 교체 예정
 
 ✅ **결론**: ESP32 보드 불량 가능성이 높으며, 새로운 보드로 교체 후 다시 실습 예정
+
+
+**3월 19일**
+- esp32의 확장 보드의 포트가 불량
+- esp32의 본체 포트에 꽂으니 해결
+
+***
+# 실습
+## 1. 실습 목표
+아두이노 기본 예제인 블링크(Blink) 실습을 통해 LED 점멸을 구현
+
+## 2. 회로 연결
+- **LED 모듈**
+  - S(신호): D13
+  - VCC(전원): 5V
+  - GND(접지): GND
+
+## 3. 코드 작성
+```cpp
+void setup() {
+  pinMode(13, OUTPUT); // D13 핀을 출력 모드로 설정
+}
+
+void loop() {
+  digitalWrite(13, HIGH); // LED ON
+  delay(1000);            // 1초 대기
+  digitalWrite(13, LOW);  // LED OFF
+  delay(1000);            // 1초 대기
+}
+```
+
+## 4. 실습 영상
+
+https://github.com/user-attachments/assets/0f16844f-3ff8-4671-904c-1434da5f866e
+
+
+
+
+
