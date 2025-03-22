@@ -75,3 +75,79 @@
 ***
 
 # 실습
+
+  - 1\. 디지털 출력 (LED 제어)
+
+    🔹 **실습 목표**
+    ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습을 진행합니다.
+
+    🔹 **회로 연결**
+    - **LED 모듈**
+      - S(신호): D4
+      - VCC(전원): 3.3V
+      - GND(접지): GND
+    🔹 **코드 작성**
+    ```cpp
+    const int ledPin = 4; // D4 핀에 LED 연결
+
+    void setup() {
+      pinMode(ledPin, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(ledPin, HIGH); // LED ON
+      delay(1000);
+      digitalWrite(ledPin, LOW);  // LED OFF
+      delay(1000);
+    }
+    ```
+    ## 2. 디지털 입력 (버튼 제어)
+    🔹 **실습 목표**
+    버튼 입력을 통해 LED를 제어하는 실습을 진행합니다.
+
+    🔹 **회로 연결**
+    - **LED 모듈**
+      - S: D4
+  - VCC: 3.3V
+  - GND: GND
+* **버튼 모듈**
+  - S: D33
+  - VCC: 3.3V
+  - GND: GND
+
+🔹 **코드 작성 (버튼을 누를 때 LED가 켜지는 코드)**
+
+```cpp
+const int ledPin = 4;
+const int buttonPin = 33;
+int buttonState = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  digitalWrite(ledPin, buttonState);
+}
+```
+
+🔹 **코드 작성 (버튼을 누르지 않을 때 LED가 켜지고, 누르면 꺼지는 코드)**
+
+```cpp
+const int ledPin = 4;
+const int buttonPin = 33;
+int buttonState = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  digitalWrite(ledPin, !buttonState);
+}
+```
+
