@@ -166,7 +166,7 @@ IDE(통합 개발 환경, Integrated Development Environment)는 소프트웨어
 - esp32의 본체 포트에 꽂으니 해결
 
 ***
-# 실습
+# 4. 실습
 ## 1. 실습 목표
 아두이노 기본 예제인 블링크(Blink) 실습을 통해 LED 점멸을 구현
 
