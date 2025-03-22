@@ -76,47 +76,49 @@
 
 # 실습
 
-  ## 1 디지털 출력 (LED 제어)
+# ESP32 GPIO 실습 보고서
 
-    🔹 **실습 목표**
-    ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습을 진행합니다.
+## 1. 디지털 출력 (LED 제어)
+🔹 **실습 목표**
+ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습을 진행합니다.
 
-    🔹 **회로 연결**
-    - **LED 모듈**
-      - S(신호): D4
-      - VCC(전원): 3.3V
-      - GND(접지): GND
-    🔹 **코드 작성**
-    ```cpp
-    const int ledPin = 4; // D4 핀에 LED 연결
+🔹 **회로 연결**
+- **LED 모듈**
+  - S(신호): D4
+  - VCC(전원): 3.3V
+  - GND(접지): GND
 
-    void setup() {
-      pinMode(ledPin, OUTPUT);
-    }
+🔹 **코드 작성**
+```cpp
+const int ledPin = 4; // D4 핀에 LED 연결
 
-    void loop() {
-      digitalWrite(ledPin, HIGH); // LED ON
-      delay(1000);
-      digitalWrite(ledPin, LOW);  // LED OFF
-      delay(1000);
-    }
-    ```
-    ## 2. 디지털 입력 (버튼 제어)
-    🔹 **실습 목표**
-    버튼 입력을 통해 LED를 제어하는 실습을 진행합니다.
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
 
-    🔹 **회로 연결**
-    - **LED 모듈**
-      - S: D4
+void loop() {
+  digitalWrite(ledPin, HIGH); // LED ON
+  delay(1000);
+  digitalWrite(ledPin, LOW);  // LED OFF
+  delay(1000);
+}
+```
+
+## 2. 디지털 입력 (버튼 제어)
+🔹 **실습 목표**
+버튼 입력을 통해 LED를 제어하는 실습을 진행합니다.
+
+🔹 **회로 연결**
+- **LED 모듈**
+  - S: D4
   - VCC: 3.3V
   - GND: GND
-* **버튼 모듈**
+- **버튼 모듈**
   - S: D33
   - VCC: 3.3V
   - GND: GND
 
 🔹 **코드 작성 (버튼을 누를 때 LED가 켜지는 코드)**
-
 ```cpp
 const int ledPin = 4;
 const int buttonPin = 33;
@@ -134,7 +136,6 @@ void loop() {
 ```
 
 🔹 **코드 작성 (버튼을 누르지 않을 때 LED가 켜지고, 누르면 꺼지는 코드)**
-
 ```cpp
 const int ledPin = 4;
 const int buttonPin = 33;
@@ -150,4 +151,15 @@ void loop() {
   digitalWrite(ledPin, !buttonState);
 }
 ```
+
+## 3. 실험 결과
+1. **LED 제어 실습**: 코드 실행 시 1초 간격으로 LED가 점멸하는 것을 확인함.
+2. **버튼 제어 실습**: 
+   - 버튼을 누르면 LED가 켜지고, 떼면 꺼지는 동작이 정상적으로 실행됨.
+   - 반대로 동작하도록 설정한 코드에서도 버튼을 누르지 않을 때 LED가 켜지고, 누르면 꺼지는 것을 확인함.
+
+🔹 **실습 영상**
+실습 진행 과정을 담은 동영상을 첨부하여 실습 결과를 확인할 수 있도록 함.
+
+
 
