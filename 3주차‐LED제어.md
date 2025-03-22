@@ -87,6 +87,7 @@ ESP32의 디지털 출력을 이용하여 LED를 켜고 끄는 실습을 진행�
   - S(신호): D4
   - VCC(전원): 3.3V
   - GND(접지): GND
+
 ![image](https://github.com/user-attachments/assets/493d474a-173d-4493-b2bf-bd2a5d700e92)
 
 
@@ -105,7 +106,9 @@ void loop() {
   delay(1000);
 }
 ```
+
 🔹 **실습 영상**
+
 https://github.com/user-attachments/assets/89b97899-6b6c-48bb-a06a-cce9ca012d20
 
 
@@ -123,6 +126,7 @@ https://github.com/user-attachments/assets/89b97899-6b6c-48bb-a06a-cce9ca012d20
   - S: D33
   - VCC: 3.3V
   - GND: GND
+
 ![image](https://github.com/user-attachments/assets/d952a55f-f5b8-4e2d-8dcc-d749d6e18e3a)
 
 
@@ -142,9 +146,11 @@ void loop() {
   digitalWrite(ledPin, buttonState);
 }
 ```
+
 🔹 **실습 영상**
 
-https://github.com/user-attachments/assets/c1bcddb5-3461-426c-adb4-ce2a165ab6ba
+https://github.com/user-attachments/assets/f6532ca4-ce85-4002-a28f-d84aac7f40cd
+
 
 
 
@@ -166,7 +172,7 @@ void loop() {
 ```
 
 🔹 **실습 영상**
-https://github.com/user-attachments/assets/f6532ca4-ce85-4002-a28f-d84aac7f40cd
 
+https://github.com/user-attachments/assets/c1bcddb5-3461-426c-adb4-ce2a165ab6ba
 
 
