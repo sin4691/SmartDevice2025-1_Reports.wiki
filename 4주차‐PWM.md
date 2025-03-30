@@ -101,7 +101,7 @@ https://github.com/user-attachments/assets/51b4c6a2-f112-4f0b-9099-4d1701a4902b
 
 
 
-# 6. 아날로그 입력 (가변 저항)
+# 아날로그 입력 (가변 저항)
 
 ![image](https://github.com/user-attachments/assets/f2a29425-3c9d-46e8-a710-12bab33ddf9b)
 
