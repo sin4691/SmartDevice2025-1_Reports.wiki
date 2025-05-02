@@ -1,39 +1,35 @@
-📌 1. 통신 프로토콜 개요
-🌐 주요 프로토콜
-HTTPS: 보안이 적용된 HTTP. SSL/TLS 기반.
+## ✅ 1. 통신 프로토콜 개요
 
-MQTT: IoT에 최적화된 경량 메시징 프로토콜.
+###  주요 프로토콜
+- **HTTPS**: SSL/TLS 기반 보안 HTTP 프로토콜
+- **MQTT**: 경량 메시지 프로토콜 (IoT에 최적화)
+  - Pub/Sub 구조 (비동기)
+  - 중간 서버인 **Broker** 필요
+  - 데이터 손실 방지를 위한 QoS 설정 가능
 
-비동기 구조 (Pub/Sub)
+###  HTTPS와 암호화 개념
+- **Plaintext**: 암호화되지 않은 원문
+- **Ciphertext**: 암호화된 데이터
+- **Key(T)**: 암/복호화에 사용되는 열쇠
+- **문제점**: 대칭키 방식은 키 분배가 핵심 이슈
+- **해결책**: 공개키 기반 암호화(RSA 등) 사용
+- **공개키 장점**: 전자서명, 인증서 시스템 가능
 
-**중간 서버(Broker)**를 통해 통신
+---
 
-데이터 손실 가능성을 줄이기 위한 QoS 설정 지원
+##  2. MQTT 구조 및 용어
 
-🔐 HTTPS 보안 개념
-평문(Plaintext)을 암호화하여 전송 (Ciphertext)
+###  구성요소
+| 용어           | 의미                                 |
+|----------------|--------------------------------------|
+| Broker         | 중개 서버 (mosquitto.org 등 사용)     |
+| Publisher      | 데이터를 발행하는 주체 (센서 등)       |
+| Subscriber     | 데이터를 구독하는 주체 (앱, PC 등)     |
+| Topic          | 메시지 경로 (ex. `u1/ultra`)         |
+| Payload        | 전송 데이터 내용 (ex. 거리값, "1")     |
 
-암호화 키(T)를 공유해야 해독 가능
+###  메시지 흐름
+1. 센서가 측정한 값을 Publisher가 MQTT로 전송
+2. Subscriber가 해당 Topic을 구독하여 데이터 수신
 
-대칭 키 문제점: 키 분배 시 보안 위협 발생
-
-공개 키 방식(RSA 등): 키 분배 문제 해결 가능, 전자서명 가능
-
-🔑 2. MQTT 개념 요약
-🧱 핵심 구성요소
-Broker (중개 서버): mosquitto.org 등 사용 가능
-
-Publisher: 데이터를 발행하는 측 (ex. 센서)
-
-Subscriber: 데이터를 구독하는 측 (ex. 앱, PC)
-
-Topic: 메시지를 구분하는 고유 경로
-
-Payload: 전달되는 메시지 내용 (실제 값)
-
-📡 MQTT 메시지 흐름
-디바이스(ESP32)가 거리 데이터를 센서로 측정
-
-client.publish(topic, payload) 방식으로 Broker에 전송
-
-앱(예: MQTT Dashboard)이 해당 Topic을 subscribe 하여 값 수신
+---
