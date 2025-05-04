@@ -60,30 +60,31 @@ void setup() {
   pinMode(echoPin, INPUT);   // 에코 핀을 입력 모드로 설정
 }
 void loop() {
-digitalWrite(trigPin, LOW);           // 먼저 트리거 핀을 LOW로 초기화
-delayMicroseconds(2);                 // 2마이크로초 동안 대기
-digitalWrite(trigPin, HIGH);          // 트리거 핀을 HIGH로 설정하여 초음파 발사
-delayMicroseconds(10);                // HIGH 상태를 10마이크로초 동안 유지
-digitalWrite(trigPin, LOW);           // 초음파 발사를 마치고 다시 LOW로 설정
+  digitalWrite(trigPin, LOW);           // 먼저 트리거 핀을 LOW로 초기화
+  delayMicroseconds(2);                 // 2마이크로초 동안 대기
+  digitalWrite(trigPin, HIGH);          // 트리거 핀을 HIGH로 설정하여 초음파 발사
+  delayMicroseconds(10);                // HIGH 상태를 10마이크로초 동안 유지
+  digitalWrite(trigPin, LOW);           // 초음파 발사를 마치고 다시 LOW로 설정
 
-duration = pulseIn(echoPin, HIGH);     // echo 핀에서 HIGH 신호가 유지되는 시간 측정
-distanceCm = duration * 0.034/2; 
-distanceInch = distanceCm * 0.393701; 
+  duration = pulseIn(echoPin, HIGH);     // echo 핀에서 HIGH 신호가 유지되는 시간 측정
+  distanceCm = duration * 0.034/2; 
+  distanceInch = distanceCm * 0.393701; 
 
-Serial.print("Distance: ");
-Serial.print(distanceCm);
-Serial.print("(cm)  ");
-Serial.print(distanceInch);
-Serial.println("(inch)");
+  Serial.print("Distance: ");
+  Serial.print(distanceCm);
+  Serial.print("(cm)  ");
+  Serial.print(distanceInch);
+  Serial.println("(inch)");
 
-delay(1000);
+  delay(1000);
 }
 ```
 
 ***
 
-### 2)확인
-사진자리
+### 2)결과 확인
+
+![image](https://github.com/user-attachments/assets/c17e7721-349d-4834-9683-43afe4939a3f)
 
 
 ***
@@ -101,7 +102,7 @@ delay(1000);
 * 초음파 센서 값을 "user1/esp32/ultra" 토픽으로 Publish
 
 ### 1) "PubSubClient by Nick O’Leary" 라이브러리 설치
-사진자리
+![image](https://github.com/user-attachments/assets/2dc5fc12-a7d5-4c07-ab54-8911160ce0a4)
 
 
 ***
@@ -208,21 +209,28 @@ float readUltrasonicSensor() {
 
 ### 3) MQTT PC 클라이언트 설치
 
-사진
+![image](https://github.com/user-attachments/assets/4b0b60db-333f-4ac9-85f2-80ca934a058d)
 
 ***
 
 ### 4) MQTT Explorer설정
 
-사진
+![image](https://github.com/user-attachments/assets/618461fc-26fa-49c8-a48d-cdee1b6a2bcb)
 
 ***
 
 ### 5) 결과 확인
+CONNECT후 "user1/esp32/ultra","user1","esp32" 등으로 검색
 
-사진
+![image](https://github.com/user-attachments/assets/863ce691-8cb8-439d-b875-041ed8096d71)
 
-영상
+https://github.com/user-attachments/assets/84109121-8284-4946-9037-f253e61ac96a
+
+
+센서 거리 값 변화
+* 천장: 137.01
+* 스마트폰: 14.70
+* 스마트폰(밀착): 5.57
 
 ***
 
@@ -261,8 +269,8 @@ void loop (){
 ***
 
 ### 2) 결과확인
-영상
 
+https://github.com/user-attachments/assets/74b9d25e-9983-450c-9ff3-26d469753550
 
 ***
 
@@ -272,108 +280,87 @@ void loop (){
 ``` cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
- 
-// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
-const char* ssid = "여기에_당신의_SSID_입력";
-const char* password = "여기에_당신의_비밀번호_입력";
 
-// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
+const char* ssid = "your_wifi";
+const char* password = "your_pw";
+
 const char* mqtt_server = "test.mosquitto.org";
-const int mqttPort = 1883 ;
-const char * mqttTopic = "user1/esp32/buzzer"; // 사용자에 맞게 변경
-const int buzzerPin = 2 ; // 부저에 연결된 GPIO 핀 번호
- 
+const int mqttPort = 1883;
+const char* mqttTopic = "user1/esp32/buzzer";
+
+const int buzzerPin = 2;
+
 WiFiClient espClient;
 PubSubClient client(espClient);
 
+void setup() {
+  Serial.begin(115200);
+  
+  pinMode(buzzerPin, OUTPUT); // 부저 핀 설정
+
+  setup_wifi();
+  client.setServer(mqtt_server, mqttPort);
+  client.setCallback(callback);
+}
+
 void setup_wifi() {
-  delay(10);
-  // Wi-Fi 네트워크에 연결 시작
-  Serial.println();
-  Serial.print("연결 중인 Wi-Fi: ");
-  Serial.println(ssid);
-
   WiFi.begin(ssid, password);
-
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-
-  Serial.println("");
   Serial.println("Wi-Fi 연결됨");
-  Serial.println("IP 주소: ");
-  Serial.println(WiFi.localIP());
 }
- 
-void setup(){
-    // 시리얼 통신 초기화
-  Serial.begin(115200);
-  // Wi-Fi 연결 설정
-  setup_wifi();
 
-  client.setServer(mqtt_server, mqttPort);
-  client.setCallback(callback);
- 
-  // 부저 핀을 출력 모드로 설정
-  pinMode(buzzerPin,OUTPUT);
+void reconnect() {
+  while (!client.connected()) {
+    Serial.print("MQTT 연결 중...");
+    String clientId = "ESP32Client-" + String(random(0xffff), HEX);
+    if (client.connect(clientId.c_str())) {
+      Serial.println("연결 성공");
+      client.subscribe(mqttTopic);  
+    } else {
+      Serial.print("연결 실패, rc=");
+      Serial.print(client.state());
+      Serial.println(" 다시 시도 중...");
+      delay(5000);
+    }
+  }
 }
- 
-void loop(){
-  if(!client.connected()){
+
+void callback(char* topic, byte* payload, unsigned int length) {
+  if (strcmp(topic, mqttTopic) == 0) {
+    if (length > 0 && payload[0] == '1') {
+      digitalWrite(buzzerPin, HIGH); // 부저 켜기
+    } else if (length > 0 && payload[0] == '0') {
+      digitalWrite(buzzerPin, LOW);  // 부저 끄기
+    }
+  }
+}
+
+void loop() {
+  if (!client.connected()) {
     reconnect();
   }
-  client.loop();//MQTT 클라이언트를 유지하기 위해 호출
+  client.loop();  // MQTT 통신 유지
 }
- 
-void callback(char*topic , byte *payload , unsigned int length){
-  Serial.print("Receivedmessage: ");
-  Serial.print(topic);
-  Serial.print(" ");
-  for(int i = 0 ; i <length;i++){
-    Serial.print((char)payload[i]);
-  }
-  Serial.println();
- 
-  if(strcmp(topic, mqttTopic)== 0){
-    if(payload[0] == '1'){
-     // 부저를 켜는 코드 작성
-     digitalWrite(buzzerPin, HIGH); 
-    }else if(payload[0] == '0'){
-     // 부저를 끄는 코드 작성
-     digitalWrite(buzzerPin, LOW); 
-    }
-  }
-}
- 
-void reconnect(){
-  while(!client.connected()){
-    Serial.print("Connectingto MQTT Broker...");
-   String clientId = "ESP32Client-";
-   clientId += String(random(0xffff), HEX);
-    if(client.connect(clientId.c_str())){
-     Serial.println("Connected to MQTT Broker");
-     client.subscribe(mqttTopic);
-    }else {
-     Serial.print("Failed, rc=");
-     Serial.print(client.state());
-     Serial.println("Retrying in 5 seconds...");
-     delay(5000);
-    }
-  }
-}
+
 ```
 
 ***
 
 ### 2) MQTT Explorer 설정
-사진
+
+![image](https://github.com/user-attachments/assets/d99178e0-8e9c-4e01-b237-a25a8ddb3ce0)
 
 ***
 ### 3) TOPIC 설정
-사진
+
+![image](https://github.com/user-attachments/assets/b2ab4e0e-e557-469c-a3fe-ff4a0ca90826)
 
 ***
 
 ### 4) 결과확인
-영상
+
+https://github.com/user-attachments/assets/28012a44-d46d-4351-8bc7-b7fed6925b7b
+
