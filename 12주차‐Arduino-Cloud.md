@@ -198,4 +198,7 @@ void onLedStateChange()  {
 
 ### 16. 결과 확인
 
+https://github.com/user-attachments/assets/78d69280-d917-44f2-81fe-a0102203a96e
+
+
  
